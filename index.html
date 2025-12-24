@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="2048 - A beautiful puzzle game. Merge tiles to reach 2048!">
+  <meta name="theme-color" content="#1a1a2e">
+  <title>2048</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <div class="header-top">
+        <h1 class="title">2048</h1>
+        <div class="scores-container">
+          <div class="score-box">
+            <span class="score-label" data-i18n="score">SCORE</span>
+            <span class="score-value" id="current-score">0</span>
+          </div>
+          <div class="score-box">
+            <span class="score-label" data-i18n="best">BEST</span>
+            <span class="score-value" id="best-score">0</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-bottom">
+        <p class="tagline" data-i18n="tagline">Join the tiles, get to <strong>2048!</strong></p>
+        <div class="controls">
+          <button class="btn btn-new-game" id="new-game-btn" data-i18n="newGame">New Game</button>
+          <button class="btn btn-icon" id="sound-toggle" aria-label="Toggle sound">
+            <svg id="sound-on-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <svg id="sound-off-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+          <div class="language-selector" id="language-selector">
+            <button class="btn btn-lang active" data-lang="en">EN</button>
+            <button class="btn btn-lang" data-lang="ka">ქა</button>
+            <button class="btn btn-lang" data-lang="ru">RU</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="game-container">
+      <div class="game-board" id="game-board">
+        <div class="grid-background">
+          <div class="grid-cell"></div>
+          <div class="grid-cell"></div>
+          <div class="grid-cell"></div>
+          <div class="grid-cell"></div>
+          <div class="grid-cell"></div>
+          <div class="grid-cell"></div>
+          <div class="grid-cell"></div>
+          <div class="grid-cell"></div>
+          <div class="grid-cell"></div>
+          <div class="grid-cell"></div>
+          <div class="grid-cell"></div>
+          <div class="grid-cell"></div>
+          <div class="grid-cell"></div>
+          <div class="grid-cell"></div>
+          <div class="grid-cell"></div>
+          <div class="grid-cell"></div>
+        </div>
+        <div class="tiles-container" id="tiles-container"></div>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div class="game-overlay" id="game-over-overlay">
+        <div class="overlay-content">
+          <h2 data-i18n="gameOver">Game Over!</h2>
+          <p class="final-score">
+            <span data-i18n="finalScore">Final Score:</span>
+            <span id="final-score-value">0</span>
+          </p>
+          <button class="btn btn-new-game btn-large" id="retry-btn" data-i18n="tryAgain">Try Again</button>
+        </div>
+      </div>
+
+      <!-- Win Overlay -->
+      <div class="game-overlay win-overlay" id="win-overlay">
+        <div class="overlay-content">
+          <h2 data-i18n="youWin">You Win! 🎉</h2>
+          <p class="final-score">
+            <span data-i18n="score">Score:</span>
+            <span id="win-score-value">0</span>
+          </p>
+          <div class="win-buttons">
+            <button class="btn btn-continue" id="continue-btn" data-i18n="keepPlaying">Keep Playing</button>
+            <button class="btn btn-new-game" id="new-game-win-btn" data-i18n="newGame">New Game</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p data-i18n="instructions">Use <strong>arrow keys</strong> or <strong>swipe</strong> to move tiles</p>
+    </footer>
+
+    <!-- Score popup container -->
+    <div id="score-popup-container"></div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
