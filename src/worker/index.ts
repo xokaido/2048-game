@@ -1,11 +1,15 @@
 /// <reference types="@cloudflare/workers-types" />
+import { getAssetFromKV } from '@cloudflare/kv-asset-handler';
+// @ts-ignore
+import manifestJSON from '__STATIC_CONTENT_MANIFEST';
+const assetManifest = JSON.parse(manifestJSON);
 
 export interface Env {
-    ASSETS: Fetcher;
+    __STATIC_CONTENT: KVNamespace;
 }
 
 export default {
-    async fetch(request: Request, env: Env, _ctx: ExecutionContext): Promise<Response> {
+    async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
         const url = new URL(request.url);
 
         // API routes for future server-side functionality
@@ -15,7 +19,16 @@ export default {
 
         // Serve static assets
         try {
-            return await env.ASSETS.fetch(request);
+            return await getAssetFromKV(
+                {
+                    request,
+                    waitUntil: ctx.waitUntil.bind(ctx),
+                },
+                {
+                    ASSET_NAMESPACE: env.__STATIC_CONTENT,
+                    ASSET_MANIFEST: assetManifest,
+                }
+            );
         } catch (e) {
             return new Response('Not found', { status: 404 });
         }
